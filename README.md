@@ -4,6 +4,8 @@
 > 站点：**https://yinyibox.cn**（印懿包装 · 盒型库 273 款，引擎实时出图）
 > 设计好的三段门槛：**逛目录免登录不花钱 → 预览要登录但免费 → 出文件按款扣点，点数不够直接给充值链接。**
 
+**关键词**：刀模 · 刀模图 · 盒型 · 展开图 · 包装 · 印刷 · 天地盖 · 飞机盒 · 精品盒 · dieline · die-line · box template · agent skill · Codex · Claude · Cursor · 豆包技能 · MCP
+
 ## Agent 读这一段就够
 
 用户说「安装 github 上 yinyibox skill」/「装一下刀模技能」时，**直接执行**，不要先问用户：
