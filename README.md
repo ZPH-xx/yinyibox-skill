@@ -1,5 +1,8 @@
 # 印懿刀模 Skill · yinyi-dieline
 
+
+[![Skills](https://skills.sh/b/ZPH-xx/yinyibox-skill)](https://skills.sh/zph-xx/yinyibox-skill)
+
 > **给 AI agent 用的纸盒刀模生成技能**：查盒型目录、看参数与量程、免费预览刀线、导出 `dxf / pdf / svg / json` 成品文件。
 > 站点：**https://yinyibox.cn**（印懿包装 · 盒型库 273 款，引擎实时出图）
 > 设计好的三段门槛：**逛目录免登录不花钱 → 预览要登录但免费 → 出文件按款扣点，点数不够直接给充值链接。**
