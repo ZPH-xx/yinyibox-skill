@@ -36,3 +36,14 @@ node scripts/dieline.mjs status
 - 预览免费、出文件按款扣点；精品盒与套盒收费，其余款式对外 export 也免费。
 - 同一副参数买过不再收；余额不足 402 指路充值；每笔花钱的流水渠道记 `skill`。
 - 免登录橱窗是站内上架的 169 款；有 key 走契约能看到引擎全目录 273 款。
+
+## 维护（改这份代码的人看）
+
+真源只有这一颗：印懿主仓 `tools/skills/yinyi-dieline/`。GitHub 仓库与站内 zip 都是它的产物，别在产物上直接改。
+
+```
+node tools/skills/publish-skill.mjs --push
+```
+
+它按文件逐字比对做增删改（无变化就不产生提交），重打 `home/assets/yinyi-dieline-skill.zip`（时间戳取自源文件，源没动字节就不动），再在 `yinyibox-skill/` 里提交打 tag 推远端。**改完内容必须同时把 `SKILL.md` 里的 `metadata.version` 升一位** —— 脚本会拦：内容有变却沿用旧版本号，远端 tag 就会指向旧字节，装的人拿到的是上一版。
+发布完 `home/` 那几份得走一次站点部署（`deploy/pack-site.py` 整棵 `home/` 全量拷）才会在线上生效。

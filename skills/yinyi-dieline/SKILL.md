@@ -3,7 +3,7 @@ name: yinyi-dieline
 description: 印懿包装刀模生成。查盒型目录与参数、免费预览刀线、导出 dxf/pdf/svg/json 成品文件。用户要纸盒/天地盖/套盒/飞机盒/精品盒的刀模、展开尺寸、拼版预览或下单文件时用本技能；用户说「安装 github 上 yinyibox skill」「装一下刀模技能」这类话时也走这里。
 metadata:
   author: yinyibox
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # 印懿刀模（yinyi-dieline）
