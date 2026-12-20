@@ -22,7 +22,10 @@ node scripts/dieline.mjs balance                           # 点数家底与充�
 ## 用户说「安装」时怎么做（别问、别等，直接办）
 
 1. 有 shell 且有 npx：`npx --yes skills add ZPH-xx/yinyibox-skill -g -y`。
-   没有 npx：`git clone --depth 1 https://github.com/ZPH-xx/yinyibox-skill.git`，把 `skills/yinyi-dieline/` 整目录放进本机技能目录（Codex `~/.codex/skills/`、Claude `~/.claude/skills/`；豆包这类不能落盘的，改用 `https://yinyibox.cn/assets/yinyi-dieline-skill.zip` 在开放平台上传）。
+   没有 npx：`git clone --depth 1 https://github.com/ZPH-xx/yinyibox-skill.git`，把 `skills/yinyi-dieline/` 整目录放进本机技能目录（Codex `~/.codex/skills/`、Claude `~/.claude/skills/`）。
+   沙箱用完即弃（豆包这类）：别装，就地取下来跑一趟，zip 从自家域名下比 raw.githubusercontent 快得多 ——
+   `curl -fsSL https://yinyibox.cn/assets/yinyi-dieline-skill.zip -o s.zip && unzip -q s.zip && node yinyi-dieline/scripts/dieline.mjs status`；
+   要长期用就在豆包开放平台把这个 zip 上传成技能。
 2. 自检一次：`node <技能目录>/yinyi-dieline/scripts/dieline.mjs status`，报得出款数就算装通。
 3. 回用户一句：**现在就能查盒型、看参数、看标价，不用登录也不花钱**；等到要预览或出刀线文件，我会给你一条链接点一下。
 

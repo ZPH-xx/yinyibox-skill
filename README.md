@@ -46,9 +46,16 @@ git clone --depth 1 https://github.com/ZPH-xx/yinyibox-skill.git
 cp -r yinyibox-skill/skills/yinyi-dieline ~/.codex/skills/     # Claude: ~/.claude/skills/
 ```
 
-**豆包（不认 MCP 的技能环境）**
+**豆包 / 沙箱型 agent（不认 MCP，且文件系统用完即弃）**
 
-下载 <https://yinyibox.cn/assets/yinyi-dieline-skill.zip>，在豆包开放平台按技能上传；技能环境需能执行 Node 18+ 脚本。跑不了 Node 的极端情况：把 REST 三条 curl 直接写进知识库（见接入文档）。
+先试技能环境里能不能跑 shell —— 能跑就地取一份，立刻可用（zip 走自家域名，比 raw.githubusercontent 快得多）：
+
+```bash
+curl -fsSL https://yinyibox.cn/assets/yinyi-dieline-skill.zip -o s.zip && unzip -q s.zip
+node yinyi-dieline/scripts/dieline.mjs boxes 飞机盒
+```
+
+要长期用：在豆包开放平台按技能上传那颗 zip，技能环境需能执行 Node 18+ 脚本。跑不了 Node 的极端情况：把 REST 三条 curl 直接写进知识库（见接入文档）。
 
 **只想让 AI 自己接、不想装技能**
 
