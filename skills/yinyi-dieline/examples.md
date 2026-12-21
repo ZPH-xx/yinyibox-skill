@@ -1,4 +1,4 @@
-# 六条典型话术
+# 七条典型话术
 
 0. **用户**：「安装 github 上 yinyibox skill。」
    **助手动作**：`npx --yes skills add ZPH-xx/yinyibox-skill -g -y`（没 npx 就 `git clone --depth 1 https://github.com/ZPH-xx/yinyibox-skill.git` 再把 `skills/yinyi-dieline/` 放进技能目录）→ `node .../scripts/dieline.mjs status` 自检 → 回一句「装好了，现在就能查盒型看标价，不用登录；要出刀线文件时我给你一条链接点一下」。**不要**在这一步要 key、不要提前发配对链接。
@@ -17,5 +17,8 @@
 
 5. **用户**：「还剩多少点？不够的话怎么充？」
    **助手动作**：`balance` → 「余 X 点（赠送 a + 充值 b）……充值：https://yinyibox.cn/account」。只转述，不代操作充值。`export` 当场回 402 时也一样：把 CLI 单独拎出来的那条充值链接发给用户，然后停手。
+
+6. **用户**：「盒型库里有多少套盒？」
+   **助手动作**：`boxes 套盒` → **按「大类」列数**：大类=套盒的才算（款数照回包数，别背数，更别拿名字子串当大类——「正X边形套盒围板」大类是内衬/刀卡、「FEFCO 05xx 双圈套盒」大类是瓦楞纸箱）。列清单时代号/名称/大类/标价照回包念。
 
 补充：任何一步脚本说「没有凭据」（exit 3 / PAIR_PENDING），就把配对链接原样转给用户，停在这一步等他点；**不要**把「去个人中心签 key」当第一选项，那只是跑不了配对时的退路。

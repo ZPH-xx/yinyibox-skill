@@ -317,13 +317,13 @@ const commands = {
     if (!r.ok) bail(r)
     if (A.flags.json) { console.log(r.text); return }
     let boxes = r.json.boxes || []
-    if (q) boxes = boxes.filter((b) => (b.box_code + ' ' + b.zh + ' ' + (b.group || '')).toLowerCase().includes(q))
-    console.log(pad('代号', 24) + pad('名称', 18) + pad('状态', 12) + pad('标价', 10) + '能生成')
+    if (q) boxes = boxes.filter((b) => (b.box_code + ' ' + b.zh + ' ' + (b.cat || '') + ' ' + (b.group || '')).toLowerCase().includes(q))
+    console.log(pad('代号', 24) + pad('名称', 18) + pad('大类', 12) + pad('状态', 12) + pad('标价', 10) + '能生成')
     for (const b of boxes) {
       const price = b.charge ? (b.charge.cost_points + ' 点') : '免费(无价卡)'
-      console.log(pad(clip(b.box_code, 22), 24) + pad(clip(b.zh, 16), 18) + pad(b.status, 12) + pad(price, 10) + (b.can_generate ? '是' : '否（档位锁，见 params 话术）'))
+      console.log(pad(clip(b.box_code, 22), 24) + pad(clip(b.zh, 16), 18) + pad(clip(b.cat || b.group || '-', 10), 12) + pad(b.status, 12) + pad(price, 10) + (b.can_generate ? '是' : '否（档位锁，见 params 话术）'))
     }
-    console.log('共 ' + boxes.length + ' 款。看某一款的完整参数：node dieline.mjs params <代号>')
+    console.log('共 ' + boxes.length + ' 款。数某大类有几款：boxes <大类词>（如 boxes 套盒，大类也进过滤）。看某一款的完整参数：node dieline.mjs params <代号>')
   },
   /** params <代号>：单款参数表 + 量程 + 预设 + 标价。没 key 时用橱窗 + 引擎公开口拼。 */
   async params() {
